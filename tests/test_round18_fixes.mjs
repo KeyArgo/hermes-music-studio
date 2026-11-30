@@ -154,7 +154,7 @@ test('a ComfyUI typed into the ACE-Step server form is switched to ComfyUI and t
   const ace = doc.querySelector('input[name="engine-kind"][value="ace_server"]');
   assert.ok(ace, 'the form offers the ACE-Step server kind');
   ace.checked = true; ace.dispatchEvent(new window.Event('change', { bubbles: true }));
-  doc.getElementById('server-url').value = 'http://10.0.0.52:8188';
+  doc.getElementById('server-url').value = 'http://10.1.2.52:8188';
   doc.getElementById('server-url').dispatchEvent(new window.Event('input', { bubbles: true }));
   doc.getElementById('test-server-btn').click();
   await pause(200);

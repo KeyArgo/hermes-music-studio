@@ -71,7 +71,7 @@ class AceFormGivenComfyUI(unittest.TestCase):
         from music_studio import engine_catalog, setup
         routes = {'/system_stats': json.dumps({'system': {'os': 'posix'}, 'devices': []})}
         with mock.patch.object(setup, '_get', side_effect=self._fake_get(routes)):
-            result = engine_catalog.test_server('ace_server', 'http://10.0.0.5:8188')
+            result = engine_catalog.test_server('ace_server', 'http://10.1.2.5:8188')
         self.assertFalse(result['ok'])
         self.assertEqual(result['problem'], 'is_comfyui')
         self.assertIn('Choose ComfyUI', result['message'])
@@ -80,7 +80,7 @@ class AceFormGivenComfyUI(unittest.TestCase):
         from unittest import mock
         from music_studio import engine_catalog, setup
         with mock.patch.object(setup, '_get', side_effect=self._fake_get({})):
-            result = engine_catalog.test_server('ace_server', 'http://10.0.0.5:8080')
+            result = engine_catalog.test_server('ace_server', 'http://10.1.2.5:8080')
         self.assertEqual(result['problem'], 'not_ace')
 
 
@@ -120,10 +120,10 @@ class ActivityLog(unittest.TestCase):
         return self.activity.log_path(self.base).read_text(encoding='utf-8')
 
     def test_a_line_names_the_event_and_its_fields(self):
-        self.activity.record(self.base, 'engine test', kind='comfyui', url='http://10.0.0.5:8188', ok=True)
+        self.activity.record(self.base, 'engine test', kind='comfyui', url='http://10.1.2.5:8188', ok=True)
         line = self._text().strip()
         self.assertIn('engine test', line)
-        self.assertIn("url='http://10.0.0.5:8188'", line)
+        self.assertIn("url='http://10.1.2.5:8188'", line)
         self.assertEqual(len(self._text().splitlines()), 1)
 
     def test_keys_and_tokens_never_reach_the_file(self):

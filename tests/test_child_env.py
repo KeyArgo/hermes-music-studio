@@ -156,7 +156,7 @@ def test_the_studio_host_preserves_revamp_settings_without_provider_keys(parent,
     key (read through the scoped secret store) may cross."""
     from music_studio import host_launcher
 
-    monkeypatch.setenv("COMFYUI_URL", "http://10.0.0.52:8188")
+    monkeypatch.setenv("COMFYUI_URL", "http://10.1.2.52:8188")
     monkeypatch.setattr(host_launcher, "_port_free", lambda port: True)
     monkeypatch.setenv("REVAMP_HOME", str(tmp_path / "player"))
     monkeypatch.setenv("REVAMP_PORT", "8114")
@@ -182,7 +182,7 @@ def test_the_studio_host_preserves_revamp_settings_without_provider_keys(parent,
     env = seen["env"]
     for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GITHUB_TOKEN", "AWS_SECRET_ACCESS_KEY"):
         assert name not in env, f"{name} reached the studio host"
-    assert env["COMFYUI_URL"] == "http://10.0.0.52:8188"
+    assert env["COMFYUI_URL"] == "http://10.1.2.52:8188"
     assert env["REVAMP_HOME"] == str(tmp_path / "player")
     assert env["REVAMP_PORT"] == "8114"
     assert env["HEWN_STUDIO_TOKEN"] and env["HEWN_STUDIO_DATA_DIR"]

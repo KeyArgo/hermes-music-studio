@@ -310,7 +310,7 @@ def test_owner_providers_come_first_with_names_and_models_only(monkeypatch):
 
     config = types.ModuleType('hermes_cli.config')
     config.load_config = lambda: {
-        'model': {'default': 'DeepSeek-V4.1-Flash-1017', 'provider': 'fleet', 'base_url': 'http://10.0.0.1:8890/v1'},
+        'model': {'default': 'DeepSeek-V4.1-Flash-1017', 'provider': 'fleet', 'base_url': 'http://10.1.2.1:8890/v1'},
         'providers': {'fleet': {'name': 'Spark A/B', 'api_key': 'sk-secret-123', 'base_url': 'http://sparka:8890/v1',
                                 'models': ['DeepSeek-V4.1-Flash-1017'], 'default_model': 'DeepSeek-V4.1-Flash-1017'}}}
     monkeypatch.setitem(sys.modules, 'hermes_cli', types.ModuleType('hermes_cli'))

@@ -366,7 +366,7 @@ def test_a_workflow_take_is_not_refused_for_the_drafts_minimax_target():
     from music_studio.workflows import engine_id
 
     manager = jobs.Jobs.__new__(jobs.Jobs)
-    target = {'id': '4c0eafb7-9a5b-40ea-9c7d-367928da2290', 'url': 'http://10.0.0.52:8188', 'name': 'E'}
+    target = {'id': '4c0eafb7-9a5b-40ea-9c7d-367928da2290', 'url': 'http://10.1.2.52:8188', 'name': 'E'}
     workflow_engine = engine_id('6fc6fd1b-4770-447d-a180-67da812a8d1b')
     manager._check_target({'comfy_target_id': None}, workflow_engine, target)
     manager._check_target({'comfy_target_id': 'other'}, workflow_engine, target)

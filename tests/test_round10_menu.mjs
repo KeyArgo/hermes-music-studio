@@ -330,12 +330,12 @@ test('Advanced Save stores the export folder', async t => {
   const booted = await boot();
   t.after(() => booted.window.close());
   const doc = booted.window.document;
-  setValue(doc, 'export-dir', '/home/dev/Music');
+  setValue(doc, 'export-dir', '/home/someone/Music');
   await clickId(doc, 'save-advanced', 120);
   const saved = callsTo(booted.calls, '/api/settings', 'POST').pop();
   assert.ok(saved, 'the folder is sent');
-  assert.equal(saved.body.export_dir, '/home/dev/Music');
-  assert.match(text(doc.getElementById('advanced-message')), /\/home\/dev\/Music/, 'the result is shown');
+  assert.equal(saved.body.export_dir, '/home/someone/Music');
+  assert.match(text(doc.getElementById('advanced-message')), /\/home\/someone\/Music/, 'the result is shown');
 });
 
 test('Advanced Save uploads a workflow to a saved engine', async t => {

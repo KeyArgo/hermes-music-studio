@@ -28,8 +28,8 @@ def test_queue_rejects_target_changed_after_preflight(tmp_path):
     from music_studio.jobs import Jobs
     store = Store(tmp_path)
     targets = TargetStore(tmp_path)
-    first = targets.create('first', 'http://10.0.0.1:8188')
-    second = targets.create('second', 'http://10.0.0.2:8188')
+    first = targets.create('first', 'http://10.1.2.1:8188')
+    second = targets.create('second', 'http://10.1.2.2:8188')
     project = store.create(caption='gentle piano', instrumental=True,
                            engine='minimax_m3_comfy', comfy_target_id=second['id'])
     store.approve(project['project_id'])

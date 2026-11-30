@@ -50,10 +50,10 @@ def test_a_deleted_song_in_create_playlist_is_a_plain_400_not_a_crash(monkeypatc
 
 
 def test_a_library_folder_in_another_letter_case_is_the_same_folder_on_windows(monkeypatch, fake):
-    # Windows paths ignore case: REVamp may hold c:\users\argo\music while the export is C:\Users\Argo\Music.
+    # Windows paths ignore case: REVamp may hold c:\users\someone\music while the export is C:\Users\someone\Music.
     monkeypatch.setattr(revamp.os, 'path', ntpath)
     monkeypatch.setattr(revamp.os, 'sep', '\\')
-    fake.folders = [{'path': 'c:\\users\\argo\\music', 'kind': 'music'}]
-    revamp._ensure_library_folder('C:\\Users\\Argo\\Music\\Studio')
-    revamp._ensure_library_folder('C:\\Users\\Argo\\Music')
-    assert [row['path'] for row in fake.folders] == ['c:\\users\\argo\\music'], 'no second copy of the same folder'
+    fake.folders = [{'path': 'c:\\users\\someone\\music', 'kind': 'music'}]
+    revamp._ensure_library_folder('C:\\Users\\someone\\Music\\Studio')
+    revamp._ensure_library_folder('C:\\Users\\someone\\Music')
+    assert [row['path'] for row in fake.folders] == ['c:\\users\\someone\\music'], 'no second copy of the same folder'
