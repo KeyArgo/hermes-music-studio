@@ -2,5 +2,12 @@
   "mirrors": [
     "dashboard/manifest.json"
   ],
-  "dev_base": 103
+  "dev_base": 103,
+  "private_ok": [
+    "CHANGELOG.md:192.168.1.20",
+    "docs/GETTING-STARTED.md:192.168.1.50",
+    "docs/USAGE.md:192.168.1.50",
+    "music_studio/engine_catalog.py:192.168.1.50",
+    "music_studio/setup.py:192.168.1.20"
+  ]
 }
