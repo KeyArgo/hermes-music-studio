@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/KeyArgo/hermes-music-studio/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/KeyArgo/hermes-music-studio/actions/workflows/tests.yml)
 [![Tests](https://img.shields.io/badge/tests-1351%20passing-2ea44f?style=flat-square)](TESTING.md)
-[![Hermes plugin catalog: in review](https://img.shields.io/badge/plugin%20catalog-in%20review-f59e0b?style=flat-square)](https://github.com/NousResearch/hermes-agent/pull/154029)
+[![Hermes plugin catalog: live](https://img.shields.io/badge/plugin%20catalog-live-2ea44f?style=flat-square)](https://github.com/NousResearch/hermes-agent/pull/154029)
 [![Licence](https://img.shields.io/badge/license-MIT-2f6bff?style=flat-square)](LICENSE)
 [![Hermes Agent](https://img.shields.io/badge/Hermes%20Agent-plugin-7c3aed?style=flat-square)](https://github.com/NousResearch/hermes-agent)
 [![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-555?style=flat-square)](#install)
@@ -344,3 +344,16 @@ MIT. See [LICENSE](LICENSE). Models and services carry their own licences, recor
 Special thanks to sovthpaw. A passionate advocate, a dedicated community member, and someone who genuinely gives a damn about open AI. Respect doesn't require agreement.
 
 Built by [KeyArgo](https://github.com/KeyArgo) · InovinLabs
+
+## More from the InovinLabs Hermes Suite
+
+All six plugins are live in the official Nous Hermes Plugin Catalog — local-first, privacy-first, zero telemetry. Browse the full hub at **[keyargo.github.io/hermes-suite](https://keyargo.github.io/hermes-suite/)**.
+
+| Plugin | What it does | Install |
+|---|---|---|
+| **[Omniscience](https://keyargo.github.io/hermes-suite/omniscience.html)** | Local LLM tracing, live execution graph & deterministic replay | `hermes plugins install omniscience` |
+| **[REVamp](https://keyargo.github.io/hermes-suite/revamp.html)** | Winamp-style music, audiobook & radio player with MilkDrop | `hermes plugins install revamp` |
+| **[Aura](https://keyargo.github.io/hermes-suite/aura.html)** | YouTube film pane & 140-preset MilkDrop / Butterchurn visualizer | `hermes plugins install aura` |
+| **[Music Studio](https://keyargo.github.io/hermes-suite/music-studio.html)** | AI music generator & songwriting studio (ACE-Step / MiniMax) | `hermes plugins install hermes-music-studio` |
+| **[Hail Hermes](https://keyargo.github.io/hermes-suite/hail-hermes.html)** | Push-to-talk voice assistant & Wear OS smartwatch companion | `hermes plugins install hail-hermes` |
+| **[Game Center](https://keyargo.github.io/hermes-suite/game-center.html)** | Refereed chess, go, checkers, blackjack & more inside Desktop | `hermes plugins install hermes-gameshelf` |
