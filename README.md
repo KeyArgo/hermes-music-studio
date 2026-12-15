@@ -345,6 +345,8 @@ Special thanks to sovthpaw. A passionate advocate, a dedicated community member,
 
 Built by [KeyArgo](https://github.com/KeyArgo) · InovinLabs
 
+> ⭐ **Enjoying Music Studio?** Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.
+
 ## More from the InovinLabs Hermes Suite
 
 All six plugins are live in the official Nous Hermes Plugin Catalog — local-first, privacy-first, zero telemetry. Browse the full hub at **[keyargo.github.io/hermes-suite](https://keyargo.github.io/hermes-suite/)**.
