@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/catalog/banner.png" alt="Inovin Music Studio — Draft Lyrics. Render Locally." width="100%"/>
+</p>
+
 ![Music Studio: describe a song, Hermes drafts it with you, then renders it on your own machine](assets/brand/banner.png)
 
 # Hermes Music Studio
