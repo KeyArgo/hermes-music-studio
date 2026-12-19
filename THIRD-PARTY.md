@@ -22,6 +22,16 @@ comes with it.
   the code or weights you redistribute. Generated audio has no attribution
   requirement from this licence.
 
+### ACE Music V1 Flash — `ace_flash`
+
+- **What it is:** the local generative model behind the `ace_flash` engine, served over loopback HTTP by `acemusic service start` (default `http://127.0.0.1:23765`, override with `ACE_FLASH_URL`).
+- **Licence:** the **ACE Music v1 Flash Community License** (weights).
+- **Where it comes from:** <https://acemusic.ai>.
+- **How it is used:** not vendored and not distributed. The user installs and starts the local `acemusic` service; the plugin submits HTTP requests to `/api/sessions` and downloads the 48 kHz stereo WAV.
+- **Obligation:** display a visible **"ACE Music"** link to <https://acemusic.ai> in the interface where songs are made or played when this engine is used. Music Studio shows this link in Create (when `ace_flash` is selected), in the footer player (when playing an `ace_flash` take), and in About / Credits. No credit is required on exported audio files.
+
+*Updated 2026-12-19 (`feat/ace-flash-engine`).*
+
 ### MiniMax Music 3 — `minimax_m3_comfy`
 
 - **What it is:** the model behind the `minimax_m3_comfy` engine, served by

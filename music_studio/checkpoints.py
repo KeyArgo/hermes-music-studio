@@ -25,7 +25,7 @@ DRAFT_FIELDS = ('title', 'idea', 'caption', 'lyrics', 'duration_seconds', 'instr
                 'vocal_language', 'bpm', 'keyscale', 'engine', 'sections', 'minimax_guidance',
                 'comfy_target_id')
 
-SEED_REPLAY_ENGINES = ('ace', 'ace_local', 'ace_remote', 'ace_local_cpu')
+SEED_REPLAY_ENGINES = ('ace', 'ace_local', 'ace_remote', 'ace_local_cpu', 'ace_flash')
 
 
 def _sha256(path):

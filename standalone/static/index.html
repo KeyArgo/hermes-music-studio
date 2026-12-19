@@ -116,6 +116,7 @@
 <label>Music engine <select name="engine" id="engine-select" title="Which engine renders the song. Set one up on Music engines.">
 <option value="ace_local">ACE-Step 1.5</option>
 <option value="minimax_m3_comfy">MiniMax Music 3</option>
+<option value="ace_flash">ACE Music V1 Flash (this computer)</option>
 </select></label>
 <label>Length (seconds) <input name="duration_seconds" type="number" min="10" max="180" value="30" required title="How long the song should be, in seconds, 10 to 180."></label>
 </div>
@@ -132,6 +133,7 @@
 <button class="button primary" id="render" type="button">Generate song</button>
 <p id="generate-reason" class="hint generate-reason" role="status" hidden></p>
 <p id="engine-hint" class="hint">Checking engine availability…</p>
+<p id="ace-flash-credit" class="hint" hidden>Powered by <a href="https://acemusic.ai" target="_blank" rel="noopener noreferrer">ACE Music</a> (ACE Music v1 Flash Community License).</p>
 </div>
 <div id="active-take" class="render-status" hidden>
 <div class="render-head"><strong id="active-title">Active render</strong><span id="active-state" class="pill">Queued</span></div>
@@ -602,6 +604,15 @@
 <pre class="about-code" id="diagnostics-out" hidden><code></code></pre>
 <p id="about-message" class="message" role="status"></p>
 </div>
+<div class="panel">
+<div class="panel-title">
+<div>
+<span class="kicker">CREDITS &amp; LICENCES</span>
+<h2>Music engines</h2>
+</div>
+</div>
+<p class="hint">Model weights carry their own licences: <a href="https://acemusic.ai" target="_blank" rel="noopener noreferrer">ACE Music</a> (ACE Music v1 Flash Community License), ACE-Step 1.5 (MIT), and MiniMax Music 3 (Community License).</p>
+</div>
 </div>
 </section>
 <section id="listen-view" class="page" hidden>
@@ -637,6 +648,7 @@
 <div class="player-meta">
 <strong id="player-title">Nothing playing yet</strong>
 <span id="player-subtitle">Choose a take from your library</span>
+<a id="player-ace-credit" class="hint" href="https://acemusic.ai" target="_blank" rel="noopener noreferrer" hidden>ACE Music ↗</a>
 </div>
 <button id="player-play" class="transport" type="button" aria-label="Play">▶</button>
 <button id="player-back" class="transport" type="button" aria-label="Back 10 seconds">↺ 10</button>

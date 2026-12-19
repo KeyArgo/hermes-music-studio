@@ -50,8 +50,9 @@ audio stay on your machine.
 
 - **Draft → approve → render.** Title, caption, lyrics, instrumental flag, duration, BPM, key,
   vocal language and engine, with the approval token checked inside the write lock.
-- **Two working engines behind one registry.** `ace_local` runs ACE-Step 1.5 on a local GPU with
-  repaint and extend. `minimax_m3_comfy` renders MiniMax Music 3 through a ComfyUI server.
+- **Multiple working engines behind one registry.** `ace_local` runs ACE-Step 1.5 on a local GPU with
+  repaint and extend. `ace_flash` renders with [ACE Music](https://acemusic.ai) V1 Flash over its local
+  HTTP service (`acemusic service start`). `minimax_m3_comfy` renders MiniMax Music 3 through a ComfyUI server.
   `ace_remote` renders on a remote ACE-Step API server the user adds on the Music engines page.
 - **One render at a time, across processes.** A detached worker takes a file lease; a crashed worker
   is reconciled by pid and start time, so a dead render cannot wedge the profile.
@@ -220,6 +221,8 @@ Then restart Hermes. The model picker in Create always lists Hermes' providers a
 
 Providers you have set up in Hermes are marked ready. The studio connects through your Hermes installation, never directly; API keys stay in Hermes' credential store.
 
+For music rendering, pick an engine in the **Music engine** menu: `ace_local` (ACE-Step 1.5), `ace_flash` ([ACE Music](https://acemusic.ai) V1 Flash, local HTTP service), `minimax_m3_comfy` (MiniMax Music 3 via ComfyUI), or a custom workflow. Using `ace_flash` requires keeping the visible **ACE Music** link (`https://acemusic.ai`) per the ACE Music v1 Flash Community License.
+
 ## Documentation
 
 | Document | What it covers |
@@ -333,6 +336,7 @@ MIT. See [LICENSE](LICENSE). Models and services carry their own licences, recor
 ## Acknowledgements
 
 - [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) (MIT) for the local music model.
+- [ACE Music](https://acemusic.ai) (ACE Music v1 Flash Community License) for the local V1 Flash music model (`ace_flash`).
 - [MiniMax Music 3](https://huggingface.co/MiniMaxAI/MiniMax-Music3) for the hosted model, under its
   community licence.
 - [ComfyUI](https://github.com/comfyanonymous/ComfyUI) for the MiniMax graph runner.

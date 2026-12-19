@@ -184,6 +184,8 @@ FIXES: dict[str, str | None] = {
     'ace_remote': ('If you run an ACE-Step server, set its URL on the Music engines page or export '
                    'ACE_REMOTE_URL, and set ACE_REMOTE_API_KEY if it needs a key; '
                    'otherwise use the local engine.'),
+    'ace_flash': ('Install ACE Music V1 Flash and start its local service with '
+                  '`acemusic service start` (default http://127.0.0.1:23765, or set ACE_FLASH_URL).'),
     'minimax_m3_comfy': ('Start ComfyUI with the MiniMax Music 3 nodes and set its URL '
                          'on the Music engines page (or export COMFYUI_URL); install ffmpeg '
                          '(winget install ffmpeg / brew install ffmpeg) if it outputs FLAC.'),

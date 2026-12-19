@@ -117,7 +117,7 @@ def test_registry_sees_a_workflow_written_by_another_process(tmp_path, monkeypat
     assert engine_id  # imported for the assertions below
 
     first = service.registry()
-    assert [e.id for e in first] == ['ace_local', 'ace_remote', 'minimax_m3_comfy']
+    assert [e.id for e in first] == ['ace_local', 'ace_remote', 'ace_flash', 'minimax_m3_comfy']
 
     # A different process writes the file; this process never calls _invalidate_registry.
     record = WorkflowStore(root).create('Other process graph', target['id'], _graph())

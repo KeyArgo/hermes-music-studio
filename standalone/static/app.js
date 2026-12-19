@@ -321,8 +321,11 @@ async function loadProject(p) {
 }
 function engineHint() {
   const isMini = form.elements.engine.value === 'minimax_m3_comfy';
+  const isFlash = form.elements.engine.value === 'ace_flash';
   $('minimax-guidance-row').hidden = !isMini;
   $('target-row').hidden = !isMini;
+  const flashCredit = $('ace-flash-credit');
+  if (flashCredit) flashCredit.hidden = !isFlash;
   $('engine-hint').textContent = engineStatusLine();
   applyEngineLimits();
 }
@@ -517,13 +520,17 @@ function setWaveTake(url, editId) {
     })
     .catch(() => { /* the plain seek bar is the fallback, not an error screen */ });
 }
-function play(url, title, detail, editId) {
+function play(url, title, detail, editId, engineId) {
   const audio = $('player');
   audio.src = mediaUrl(url);
   audio.load();
   $('player-title').textContent = title;
   $('player-subtitle').textContent = detail;
   $('player-subtitle').classList.remove('error');
+  const aceCredit = $('player-ace-credit');
+  if (aceCredit) {
+    aceCredit.hidden = !(engineId === 'ace_flash' || String(detail || '').includes('ACE Music V1 Flash'));
+  }
   $('player-seek').value = '0';
   $('player-seek').max = '0';
   $('player-elapsed').textContent = '0:00';
@@ -800,7 +807,7 @@ async function follow(p, panel) {
         const playIt = el('button', '▶ Play'); playIt.type = 'button';
         playIt.addEventListener('click', () => play(
           STUDIO.api + `/projects/${encodeURIComponent(p.project_id)}/takes/${encodeURIComponent(r.take_id)}/audio`,
-          p.title || 'Untitled', 'Comparison · ' + name(r.engine_id)));
+          p.title || 'Untitled', 'Comparison · ' + name(r.engine_id), null, r.engine_id));
         const exportIt = el('button', 'Export', 'button secondary'); exportIt.type = 'button';
         exportIt.addEventListener('click', async () => {
           try {
@@ -1147,7 +1154,7 @@ function library() {
       }
       if (t.state === 'running' || t.state === 'queued') { const stop = el('button','Stop','button secondary'); stop.type='button'; stop.setAttribute('aria-label', `Stop take ${i+1}`); stop.addEventListener('click', () => stopTake(p.project_id, t.take_id)); row.append(stop); }
       const killTake = el('button','Delete take','button secondary'); killTake.type='button'; killTake.addEventListener('click', async () => { if(!(await askConfirm(`Delete take ${i+1} and its audio?`, {confirmLabel:'Delete', danger:true}))) return; try { await api('/take/delete',{project_id:p.project_id,take_id:t.take_id}); libMessage('Take deleted.'); await refresh(); library(); } catch(err){ libMessage(err.message, true); } }); row.append(killTake);
-      if (t.state === 'succeeded') { const button = el('button','▶ Play'); button.type='button'; button.addEventListener('click',() => play(STUDIO.api+`/projects/${encodeURIComponent(p.project_id)}/takes/${encodeURIComponent(t.take_id)}/audio`,p.title || 'Untitled',`Take ${i+1}`,t.playable_edit_id)); row.append(button);
+      if (t.state === 'succeeded') { const button = el('button','▶ Play'); button.type='button'; button.addEventListener('click',() => play(STUDIO.api+`/projects/${encodeURIComponent(p.project_id)}/takes/${encodeURIComponent(t.take_id)}/audio`,p.title || 'Untitled',`Take ${i+1}`,t.playable_edit_id,t.engine_id)); row.append(button);
       const exp=el('button','Export','button secondary');exp.type='button';
       exp.addEventListener('click', async()=>{try{const folder=(($('settings-export-dir')||{}).value||'').trim();const d=await api('/export',{project_id:p.project_id,take_id:t.take_id,title:p.title||'Music Studio take',folder:folder||undefined});libMessage(`Exported to ${d.path}`);}catch(err){libMessage(err.message,true);}});
       row.append(exp);
@@ -1341,7 +1348,7 @@ function paintActive(project, take) {
 }
 function playTake(project, take, index) {
   play(STUDIO.api + `/projects/${encodeURIComponent(project.project_id)}/takes/${encodeURIComponent(take.take_id)}/audio`,
-    project.title || 'Untitled', `Take ${index}`, take.playable_edit_id);
+    project.title || 'Untitled', `Take ${index}`, take.playable_edit_id, take.engine_id);
 }
 function showFinishedTake(project, takes) {
   const panel = $('active-take');
@@ -1882,6 +1889,7 @@ function engineDisplayName(id) {
   const workflow = workflows.find(w => workflowEngineId(w) === id);
   if (workflow && workflow.name) return workflow.name;
   if (id === 'minimax_m3_comfy') return 'MiniMax Music 3';
+  if (id === 'ace_flash') return 'ACE Music V1 Flash';
   if (String(id).startsWith('comfy_workflow:')) return 'ComfyUI workflow';
   return id;
 }
@@ -1946,6 +1954,7 @@ function fillWorkflowEngineOptions() {
   select.replaceChildren();
   add('ace_local', 'ACE-Step 1.5 (this computer)');
   add('minimax_m3_comfy', 'MiniMax Music 3');
+  add('ace_flash', 'ACE Music V1 Flash (this computer)');
   // An ACE-Step server added on the Music engines page is already a registered engine; it was
   // missing from this menu because only the local one and the workflows were listed.
   if (aceRemoteConfigured()) add('ace_remote', aceRemoteMenuLabel());

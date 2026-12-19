@@ -102,14 +102,14 @@ def _request(**kw):
 class ContractConformanceTests(unittest.TestCase):
     def setUp(self):
         # Health must not depend on whether *this* host can reach Spark E.
-        self.env = patch.dict(os.environ, {'COMFYUI_URL': 'http://127.0.0.1:9'})
+        self.env = patch.dict(os.environ, {'COMFYUI_URL': 'http://127.0.0.1:9', 'ACE_FLASH_URL': 'http://127.0.0.1:9'})
         self.env.start()
         self.addCleanup(self.env.stop)
 
     def test_every_registered_engine_answers_the_same_shape(self):
         engines = default_engines()
         self.assertEqual([e.id for e in engines],
-                         ['ace_local', 'ace_remote', 'minimax_m3_comfy'])
+                         ['ace_local', 'ace_remote', 'ace_flash', 'minimax_m3_comfy'])
         self.assertEqual(len({e.id for e in engines}), len(engines), 'ids must be unique')
         for engine in engines:
             described = engine.describe()
@@ -254,8 +254,9 @@ class StatusPayloadTests(unittest.TestCase):
         self.runtime_dir = tempfile.TemporaryDirectory()
         self.env = patch.dict(os.environ, {
             'HERMES_HOME': self.temp.name,
-            # /status and the worker must not depend on a live ComfyUI on the LAN.
+            # /status and the worker must not depend on a live ComfyUI or ACE Flash on the host/LAN.
             'COMFYUI_URL': 'http://127.0.0.1:9',
+            'ACE_FLASH_URL': 'http://127.0.0.1:9',
         })
         self.env.start()
         self.runtime = make_runtime(self.runtime_dir.name)
@@ -282,7 +283,7 @@ class StatusPayloadTests(unittest.TestCase):
         self.assertTrue(body['success'])
         engines = body['engines']
         self.assertEqual({e['id'] for e in engines},
-                         {'ace_local', 'ace_remote', 'minimax_m3_comfy'})
+                         {'ace_local', 'ace_remote', 'ace_flash', 'minimax_m3_comfy'})
         for engine in engines:
             self.assertEqual(set(engine), ENGINE_BLOCK_KEYS, engine['id'])
             self.assertEqual(set(engine['limits']), LIMIT_KEYS)

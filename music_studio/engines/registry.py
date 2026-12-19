@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
+from .ace_flash import AceFlashEngine
 from .ace_local import AceLocalEngine
 from .ace_remote import AceRemoteEngine
 from .contract import (Engine, EngineError, EngineStatus, EngineUnavailable, RenderRequest,
@@ -314,4 +315,4 @@ class Registry:
 
 def default_engines() -> list[Engine]:
     """The engines this build knows about, in preference-free order."""
-    return [AceLocalEngine(), AceRemoteEngine(), MiniMaxM3ComfyEngine()]
+    return [AceLocalEngine(), AceRemoteEngine(), AceFlashEngine(), MiniMaxM3ComfyEngine()]
